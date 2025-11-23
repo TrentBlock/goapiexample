@@ -1,16 +1,17 @@
 package handlers
+
 import (
 	"encoding/json"
 	"net/http"
 
 	"github.com/TrentBlock/goapiexample/api"
 	"github.com/TrentBlock/goapiexample/internal/tools"
-	log "github.com/sirupsen/logrus"
 	"github.com/gorilla/schema"
+	log "github.com/sirupsen/logrus"
 )
 
 func GetCoinBalance(w http.ResponseWriter, r *http.Request) {
-	var params api.CoinBalanceParams{}
+	var params api.CoinBalanceParams
 	var decoder *schema.Decoder = schema.NewDecoder()
 	var err error
 
@@ -44,4 +45,5 @@ func GetCoinBalance(w http.ResponseWriter, r *http.Request) {
 		log.Error("Error encoding response: ", err)
 		api.InternalErrorHandler(w, err)
 		return
+	}
 }

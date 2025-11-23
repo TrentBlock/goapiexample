@@ -5,7 +5,7 @@ import (
 	"net/http"
 
 	"github.com/TrentBlock/goapiexample/internal/handlers"
-	"github.com/go-chi/chi"
+	"github.com/go-chi/chi/v5"
 	log "github.com/sirupsen/logrus"
 )
 
